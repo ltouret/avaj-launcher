@@ -3,7 +3,7 @@ JVM = java
 SRC_DIR = src
 BIN_DIR = bin
 # change after when adding real files
-MAIN = HelloWorld
+MAIN = Main
 ARG ?= 42_eval/scenario.txt
 
 all:
