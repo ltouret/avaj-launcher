@@ -8,10 +8,13 @@ public class Main {
         }
 
         // try {
-            Parser parser = new Parser();
-            parser.parseFile(args[0]);
+        Parser parser = new Parser();
+        parser.parseFile(args[0]);
         // } catch (IOException e) {
-            // System.err.println("Error reading file: " + e.getMessage());
+        // System.err.println("Error reading file: " + e.getMessage());
         // }
+        {
+            
+        }
     }
 }

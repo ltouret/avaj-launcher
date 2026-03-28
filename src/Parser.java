@@ -6,6 +6,11 @@ import java.io.IOException;
 // import java.util.ArrayList;
 // import java.util.List;
 
+// TODO create the different error types
+// for the different parsing errors 
+// (invalid format, missing fields, etc.) and throw them in the parseData method, 
+// then catch them in the main method and print specific error messages for each type of error
+
 public class Parser {
     private int simulations;
     // ? add after the List of aircrafts here -> *
@@ -58,6 +63,7 @@ public class Parser {
             //? why use it boolean isntead of Boolean?
             // boolean firstLine = true;
             currentLine = reader.readLine();
+            //! throw error if the file is empty
             if (currentLine == null) {
                 System.err.println("File is empty: " + fileName);
                 return;
@@ -75,6 +81,7 @@ public class Parser {
                 System.out.println("Read line: " + currentLine);
                 parseData(currentLine);
             }
+        // ! Throw a specific error that will be catched over the main method and print a specific error message
         } catch (IOException e) {
             System.err.println("Error reading file: " + e.getMessage());
         }

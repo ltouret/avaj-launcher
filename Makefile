@@ -14,7 +14,7 @@ run: all
 	$(JVM) -cp $(BIN_DIR) $(MAIN)
 
 test: all
-	@java -cp $(BIN_DIR) $(MAIN) $(ARG)
+	$(JVM) -cp $(BIN_DIR) $(MAIN) $(ARG)
 
 clean:
 	rm -rf $(BIN_DIR)
