@@ -3,8 +3,8 @@ import java.io.FileReader;
 import java.io.IOException;
 
 // ? will be used later
-// import java.util.ArrayList;
-// import java.util.List;
+import java.util.ArrayList;
+import java.util.List;
 
 // TODO create the different error types
 // for the different parsing errors 
@@ -13,8 +13,7 @@ import java.io.IOException;
 
 public class Parser {
     private int simulations;
-    // ? add after the List of aircrafts here -> *
-    // private List<Flyable> aircrafts = new ArrayList<>();
+    private List<Flyable> aircrafts = new ArrayList<>();
 
     private boolean isNumeric(String str) {
         // \\d+ means: "Match one or more digits, and nothing else."
@@ -22,7 +21,8 @@ public class Parser {
     }
 
     private boolean isValidType(String str) {
-        return str.equals("Baloon") || str.equals("Helicopter") || str.equals("JetPlane");
+        str = str.toUpperCase();
+        return str.equals("BALLOON") || str.equals("HELICOPTER") || str.equals("JETPLANE");
     }
 
     private boolean isValidCoordinates(int longitude, int latitude, int height) {
@@ -42,7 +42,6 @@ public class Parser {
     }
 
     // ? quit program if any of the parsing fails
-    // fix static error
     private void parseFirstLine(String line) {
         if (!isNumeric(line)) {
             System.err.println("First line must be a number: " + line);
@@ -50,41 +49,6 @@ public class Parser {
         }
         System.out.println("Parsed simulations: " + line);
         this.simulations = Integer.parseInt(line);
-    }
-    
-    //? damn java cheks everything wtf???
-    public int getSimulations() {
-        return this.simulations;
-    }
-
-    public void parseFile(String fileName) {
-        try (BufferedReader reader = new BufferedReader(new FileReader(fileName))) {
-            String currentLine;
-            //? why use it boolean isntead of Boolean?
-            // boolean firstLine = true;
-            currentLine = reader.readLine();
-            //! throw error if the file is empty
-            if (currentLine == null) {
-                System.err.println("File is empty: " + fileName);
-                return;
-            }
-            parseFirstLine(currentLine);
-            while ((currentLine = reader.readLine()) != null) {
-                // if (firstLine) {
-                //     parseFirstLine(currentLine);
-                //     firstLine = false;
-                //     continue;
-                // }
-                if (currentLine.trim().isEmpty()) {
-                    continue; // Skip empty lines
-                }
-                System.out.println("Read line: " + currentLine);
-                parseData(currentLine);
-            }
-        // ! Throw a specific error that will be catched over the main method and print a specific error message
-        } catch (IOException e) {
-            System.err.println("Error reading file: " + e.getMessage());
-        }
     }
 
     private void parseData(String line) {
@@ -95,12 +59,9 @@ public class Parser {
             return;
         }
         System.out.println("Parsed data:" + myArray.length + " elements");
-        
+
         String name, type;
         int longitude, latitude, height;
-
-        // TODO print specific error messages for each type of error (missing fields,
-        // non-numeric coordinates, etc.)
 
         type = myArray[0];
         name = myArray[1];
@@ -124,22 +85,47 @@ public class Parser {
             return;
         }
 
-        //? this already has if else maybe just stop the execution if it doesnt work here
         if (!isValidCoordinates(longitude, latitude, height)) {
             // System.err.println("Invalid coordinates: " + line);
             return;
         }
 
-        // if (!isValidType(type)) {
-        //     System.err.println("Invalid type: " + line);
-        //     return;
-        // }
+        Coordinates coordinates = new Coordinates(longitude, latitude, height);
+        AircraftFactory factory = AircraftFactory.getFactory();
+        Flyable flyable = factory.newAircraft(type, name, coordinates);
+        aircrafts.add(flyable);
+    }
 
-        new Coordinates(longitude, latitude, height);
+    public void parseFile(String fileName) {
+        try (BufferedReader reader = new BufferedReader(new FileReader(fileName))) {
+            String currentLine = reader.readLine();
+            if (currentLine == null) {
+                // ! throw error if the file is empty
+                System.err.println("File is empty: " + fileName);
+                return;
+            }
+            currentLine = currentLine.trim();
+            parseFirstLine(currentLine);
+            while ((currentLine = reader.readLine()) != null) {
+                currentLine = currentLine.trim();
+                if (currentLine.isEmpty()) {
+                    continue; // Skip empty lines
+                }
+                System.out.println("Read line: " + currentLine);
+                parseData(currentLine);
+            }
+            // ! Throw a specific error that will be catched over the main method and print
+            // a specific error message
+        } catch (IOException e) {
+            System.err.println("Error reading file: " + e.getMessage());
+        }
+    }
 
-        // here create the aircraft and add it to the list of aircrafts to simulate with
-        // the given coordinates
+    public int getSimulations() {
+        return this.simulations;
+    }
 
-        System.out.println(name + " " + type + " " + longitude + " " + latitude + " " + height);
+    public List<Flyable> getAircrafts() {
+        return this.aircrafts;
     }
 }
