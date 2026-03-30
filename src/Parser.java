@@ -42,6 +42,7 @@ public class Parser {
     }
 
     // ? quit program if any of the parsing fails
+    //TODO must be positive, what happens if its 0?
     private void parseFirstLine(String line) {
         if (!isNumeric(line)) {
             System.err.println("First line must be a number: " + line);
@@ -58,7 +59,7 @@ public class Parser {
             System.err.println("Invalid line format: " + line);
             return;
         }
-        System.out.println("Parsed data:" + myArray.length + " elements");
+        // System.out.println("Parsed data:" + myArray.length + " elements");
 
         String name, type;
         int longitude, latitude, height;
@@ -93,6 +94,7 @@ public class Parser {
         Coordinates coordinates = new Coordinates(longitude, latitude, height);
         AircraftFactory factory = AircraftFactory.getFactory();
         Flyable flyable = factory.newAircraft(type, name, coordinates);
+        System.out.println("Created flyable: " + type + " " + name + " at (" + longitude + ", " + latitude + ", " + height + ")");
         aircrafts.add(flyable);
     }
 
@@ -126,6 +128,7 @@ public class Parser {
     }
 
     public List<Flyable> getAircrafts() {
+        System.out.println("Returning list of aircrafts: " + this.aircrafts.size() + " aircraft(s)");
         return this.aircrafts;
     }
 }

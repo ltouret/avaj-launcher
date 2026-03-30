@@ -20,9 +20,10 @@ public class Tower {
         observers.remove(p_flyable);
     }
 
+    // TODO test this more if now it doesnt skip or break anything
     public void conditionsChanged() {
-        for (Flyable observer : observers) {
-            observer.updateConditions();
+        for (int i = observers.size() - 1; i >= 0; i--) {
+            observers.get(i).updateConditions();
         }
     }
 }

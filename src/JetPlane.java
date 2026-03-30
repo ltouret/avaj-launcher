@@ -5,7 +5,27 @@ public class JetPlane extends Aircraft {
     super(p_id, p_name, p_coordinate);
   }
 
+  //TODO call logger and log the changes in the coordinates for each weather condition
   public void updateConditions() {
-    // To be implemented in the specific aircraft classes (Baloon, JetPlane, Helicopter)
+    String weather = this.weatherTower.getWeather(this.coordinates);
+
+    switch (weather) {
+      case "SUN":
+        this.coordinates.adjustLongitude(10);
+        this.coordinates.adjustHeight(2);
+        break;
+      case "RAIN":
+        this.coordinates.adjustLongitude(5);
+        break;
+      case "FOG":
+        this.coordinates.adjustLongitude(1);
+        break;
+      case "SNOW":
+        this.coordinates.adjustHeight(-12);
+        break;
+    }
+    if (this.coordinates.getHeight() <= 0) {
+      this.weatherTower.unregister(this);
+    }
   }
 }

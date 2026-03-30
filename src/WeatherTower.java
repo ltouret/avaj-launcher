@@ -10,7 +10,6 @@ public class WeatherTower extends Tower {
     }
 
     public void changeWeather() {
-        // Logic to change the weather conditions
         this.conditionsChanged();
     }
 }

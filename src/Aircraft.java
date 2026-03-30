@@ -12,6 +12,7 @@ public class Aircraft extends Flyable {
     this.coordinates = p_coordinate;
   }
 
+  @Override
   public void updateConditions() {
     // To be implemented in the specific aircraft classes (Baloon, JetPlane, Helicopter)
   }
