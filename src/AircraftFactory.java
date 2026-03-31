@@ -3,7 +3,7 @@
 // TODO remove the println
 public class AircraftFactory {
     private static AircraftFactory aircraftFactory = null;
-    private static Long idCounter = 1L;
+    private static long idCounter = 1L;
 
     private AircraftFactory() {}
 

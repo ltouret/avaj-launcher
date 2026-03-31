@@ -22,9 +22,12 @@ public class Simulator {
             }
             // ? dummy loop to simulate the weather changes, we will replace this with a
             // proper simulation loop later
+            // ? logger to test
             for (int i = 0; i < parser.getSimulations(); i++) {
+                Logger.getLogger().log("Simulation step: " + (i + 1));
                 weatherTower.changeWeather();
             }
+            Logger.getLogger().writeToFile();
         } catch (Exception e) {
             System.out.println("Error: " + e.getMessage());
             // e.printStackTrace();
