@@ -1,5 +1,3 @@
-// import java.io.IOException;
-
 public abstract class Flyable {
   protected WeatherTower weatherTower;
 
@@ -12,4 +10,6 @@ public abstract class Flyable {
     this.weatherTower = p_tower;
     this.weatherTower.register(this);
   }
+
+  public abstract String identify();
 }

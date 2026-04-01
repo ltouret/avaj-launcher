@@ -1,6 +1,3 @@
-// import java.io.IOException;
-
-// TODO add WeatherTower here after
 public class Aircraft extends Flyable {
   protected Long id;
   protected String name;
@@ -12,8 +9,13 @@ public class Aircraft extends Flyable {
     this.coordinates = p_coordinate;
   }
 
+  public String identify() {
+    return this.getClass().getSimpleName() + "#" + this.name + "(" + this.id + ")";
+  }
+
   @Override
   public void updateConditions() {
-    // To be implemented in the specific aircraft classes (Baloon, JetPlane, Helicopter)
+    // To be implemented in the specific aircraft classes (Baloon, JetPlane,
+    // Helicopter)
   }
 }

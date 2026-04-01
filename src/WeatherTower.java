@@ -1,5 +1,3 @@
-// import java.io.IOException;
-
 public class WeatherTower extends Tower {
     // +string getWeather(Coordinates _coordinates)
     // +void changeWeather)

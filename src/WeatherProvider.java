@@ -1,5 +1,7 @@
 // import java.io.IOException;
 
+import java.util.Random;
+
 public class WeatherProvider {
     private String[] weather = { "RAIN", "FOG", "SUN", "SNOW" };
     private static WeatherProvider weatherProvider = null;
@@ -15,8 +17,8 @@ public class WeatherProvider {
     }
 
     public String getCurrentWeather(Coordinates p_coordinates) {
-        // Logic to pick a weather string based on coordinates add some randomness to it
-        int index = (p_coordinates.getLongitude() + p_coordinates.getLatitude() + p_coordinates.getHeight()) % 4;
-        return weather[index];
+		int coord = p_coordinates.getLongitude() + p_coordinates.getLatitude() + p_coordinates.getHeight();
+		int seed = coord + new Random().nextInt(100);
+		return (weather[seed % 4]);
     }
 }

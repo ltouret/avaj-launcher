@@ -1,11 +1,11 @@
-// import java.io.IOException;
+import java.io.IOException;
 
-// TODO remove the println
 public class AircraftFactory {
     private static AircraftFactory aircraftFactory = null;
     private static long idCounter = 1L;
 
-    private AircraftFactory() {}
+    private AircraftFactory() {
+    }
 
     public static AircraftFactory getFactory() {
         if (aircraftFactory == null) {
@@ -14,22 +14,16 @@ public class AircraftFactory {
         return aircraftFactory;
     }
 
-    // TODO throw exception if type is unknown and create a custom exception class
-    // for that
-    public Flyable newAircraft(String p_type, String p_name, Coordinates p_coordinates) {
+    public Flyable newAircraft(String p_type, String p_name, Coordinates p_coordinates) throws IOException {
         switch (p_type.toUpperCase()) {
             case "BALLOON":
-                // System.out.println(p_name + " " + p_type + " " + p_coordinates.getLongitude() + " " + p_coordinates.getLatitude() + " " + p_coordinates.getHeight());
-                return new Baloon(idCounter++, p_name, p_coordinates);
+                return new Balloon(idCounter++, p_name, p_coordinates);
             case "JETPLANE":
-                // System.out.println(p_name + " " + p_type + " " + p_coordinates.getLongitude() + " " + p_coordinates.getLatitude() + " " + p_coordinates.getHeight());
                 return new JetPlane(idCounter++, p_name, p_coordinates);
             case "HELICOPTER":
-                // System.out.println(p_name + " " + p_type + " " + p_coordinates.getLongitude() + " " + p_coordinates.getLatitude() + " " + p_coordinates.getHeight());
                 return new Helicopter(idCounter++, p_name, p_coordinates);
             default:
-                System.out.println("Unknown aircraft type: " + p_type);
-                return null;
+                throw new IOException("Unknown aircraft type: " + p_type);
         }
     }
 }
