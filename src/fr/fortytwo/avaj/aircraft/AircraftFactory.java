@@ -1,3 +1,5 @@
+package fr.fortytwo.avaj.aircraft;
+
 import java.io.IOException;
 
 public class AircraftFactory {

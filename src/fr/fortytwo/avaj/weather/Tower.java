@@ -1,3 +1,8 @@
+package fr.fortytwo.avaj.weather;
+
+import fr.fortytwo.avaj.aircraft.Flyable;
+import fr.fortytwo.avaj.util.Logger;
+
 import java.util.ArrayList;
 import java.util.List;
 

@@ -2,15 +2,15 @@ JC = javac
 JVM = java
 SRC_DIR = src
 BIN_DIR = bin
-# change after when adding real files
-MAIN = Simulator
+MAIN = fr.fortytwo.avaj.Simulator
+SRCS = $(shell find $(SRC_DIR) -name "*.java")
 ARG ?= 
 VALID = scenarios/valid_small.txt
 INVALID = scenarios/invalid_format.txt
 
 all:
 	mkdir -p $(BIN_DIR)
-	$(JC) -d $(BIN_DIR) $(SRC_DIR)/*.java
+	$(JC) -d $(BIN_DIR) $(SRCS)
 
 run: all
 	$(JVM) -cp $(BIN_DIR) $(MAIN) $(ARG)

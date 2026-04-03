@@ -1,3 +1,5 @@
+package fr.fortytwo.avaj.aircraft;
+
 public class Coordinates {
     private int longitude;
     private int latitude;
@@ -6,7 +8,11 @@ public class Coordinates {
     public Coordinates(int p_longitude, int p_latitude, int p_height) {
         this.longitude = p_longitude;
         this.latitude = p_latitude;
-        this.height = p_height;
+        if (p_height > 100) {
+            this.height = 100;
+        } else {
+            this.height = p_height;
+        }
     }
 
     public int getLongitude() {

@@ -1,3 +1,5 @@
+package fr.fortytwo.avaj.aircraft;
+
 public class Aircraft extends Flyable {
   protected Long id;
   protected String name;

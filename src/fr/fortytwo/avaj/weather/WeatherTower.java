@@ -1,3 +1,7 @@
+package fr.fortytwo.avaj.weather;
+
+import fr.fortytwo.avaj.aircraft.Coordinates;
+
 public class WeatherTower extends Tower {
     // +string getWeather(Coordinates _coordinates)
     // +void changeWeather)

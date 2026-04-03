@@ -1,3 +1,9 @@
+package fr.fortytwo.avaj.util;
+
+import fr.fortytwo.avaj.aircraft.AircraftFactory;
+import fr.fortytwo.avaj.aircraft.Coordinates;
+import fr.fortytwo.avaj.aircraft.Flyable;
+
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;

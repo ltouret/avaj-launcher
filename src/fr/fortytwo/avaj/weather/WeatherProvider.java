@@ -1,3 +1,7 @@
+package fr.fortytwo.avaj.weather;
+
+import fr.fortytwo.avaj.aircraft.Coordinates;
+
 import java.util.Random;
 
 public class WeatherProvider {

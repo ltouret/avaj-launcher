@@ -1,3 +1,7 @@
+package fr.fortytwo.avaj.aircraft;
+
+import fr.fortytwo.avaj.weather.WeatherTower;
+
 public abstract class Flyable {
   protected WeatherTower weatherTower;
 

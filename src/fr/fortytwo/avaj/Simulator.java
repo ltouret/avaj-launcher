@@ -1,4 +1,9 @@
-// import java.io.IOException;
+package fr.fortytwo.avaj;
+
+import fr.fortytwo.avaj.aircraft.Flyable;
+import fr.fortytwo.avaj.util.Logger;
+import fr.fortytwo.avaj.util.Parser;
+import fr.fortytwo.avaj.weather.WeatherTower;
 
 public class Simulator {
     public static void main(String[] args) {
@@ -20,7 +25,7 @@ public class Simulator {
                 flyable.registerTower(weatherTower);
             }
             for (int i = 0; i < parser.getSimulations(); i++) {
-                // System.out.println("Simulation step: " + (i + 1));
+                //System.out.println("Simulation step: " + (i + 1));
                 weatherTower.changeWeather();
             }
             Logger.getLogger().writeToFile();
