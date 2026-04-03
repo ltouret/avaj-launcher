@@ -17,14 +17,10 @@ public class Simulator {
             // ! we register each aircraft to the weather tower and start the simulation
             WeatherTower weatherTower = new WeatherTower();
             for (Flyable flyable : parser.getAircrafts()) {
-                flyable.registerTower(weatherTower); // <- add the logs for the registration in the registerTower method
-                                                     // of each aircraft class
+                flyable.registerTower(weatherTower);
             }
-            // ? dummy loop to simulate the weather changes, we will replace this with a
-            // proper simulation loop later
-            // ? logger to test
             for (int i = 0; i < parser.getSimulations(); i++) {
-                System.out.println("Simulation step: " + (i + 1));
+                // System.out.println("Simulation step: " + (i + 1));
                 weatherTower.changeWeather();
             }
             Logger.getLogger().writeToFile();

@@ -4,27 +4,32 @@ SRC_DIR = src
 BIN_DIR = bin
 # change after when adding real files
 MAIN = Simulator
-ARG ?= 42_eval/scenario.txt
-VALID = 42_eval/scenario.txt
-WRONG = 42_eval/wrong_scenario.txt
+ARG ?= 
+VALID = scenarios/valid_small.txt
+INVALID = scenarios/invalid_format.txt
 
 all:
 	mkdir -p $(BIN_DIR)
 	$(JC) -d $(BIN_DIR) $(SRC_DIR)/*.java
 
 run: all
-	$(JVM) -cp $(BIN_DIR) $(MAIN)
+	$(JVM) -cp $(BIN_DIR) $(MAIN) $(ARG)
 
 test: all
-	$(JVM) -cp $(BIN_DIR) $(MAIN) $(ARG)
+	@for file in scenarios/*; do \
+		echo ""; \
+		echo "-------------------------------------------"; \
+		echo "Running test on: $$file"; \
+		$(JVM) -cp $(BIN_DIR) $(MAIN) $$file; \
+	done
 
 valid: all
 	$(JVM) -cp $(BIN_DIR) $(MAIN) $(VALID)
 
-wrong: all
-	$(JVM) -cp $(BIN_DIR) $(MAIN) $(WRONG)
+invalid: all
+	$(JVM) -cp $(BIN_DIR) $(MAIN) $(INVALID)
 
 clean:
 	rm -rf $(BIN_DIR)
 
-phony: all run test valid wrong clean
+phony: all run test valid invalid clean

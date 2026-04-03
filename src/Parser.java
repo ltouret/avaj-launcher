@@ -25,16 +25,12 @@ public class Parser {
         return str.equals("BALLOON") || str.equals("HELICOPTER") || str.equals("JETPLANE");
     }
 
-    //TODO error if more than 100 or just force 100?
     private void isValidCoordinates(int longitude, int latitude, int height) throws IOException {
         if (longitude < 0 || latitude < 0) {
             throw new IOException("Longitude and latitude cannot be negative: " + longitude + ", " + latitude);
         }
         if (height < 0) {
             throw new IOException("Height cannot be negative: " + height);
-        }
-        if (height > 100) {
-            throw new IOException("Height cannot be greater than 100: " + height);
         }
     }
 
@@ -73,6 +69,10 @@ public class Parser {
             isValidCoordinates(longitude, latitude, height);
         } else {
             throw new IOException("1Invalid coordinates: " + line);
+        }
+
+        if (height == 0) {
+            return;
         }
 
         Coordinates coordinates = new Coordinates(longitude, latitude, height);
