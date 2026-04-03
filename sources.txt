@@ -1,0 +1,13 @@
+fr/fortytwo/avaj/aircraft/Balloon.java
+fr/fortytwo/avaj/aircraft/Aircraft.java
+fr/fortytwo/avaj/aircraft/JetPlane.java
+fr/fortytwo/avaj/aircraft/AircraftFactory.java
+fr/fortytwo/avaj/aircraft/Coordinates.java
+fr/fortytwo/avaj/aircraft/Flyable.java
+fr/fortytwo/avaj/aircraft/Helicopter.java
+fr/fortytwo/avaj/util/Parser.java
+fr/fortytwo/avaj/util/Logger.java
+fr/fortytwo/avaj/Simulator.java
+fr/fortytwo/avaj/weather/WeatherTower.java
+fr/fortytwo/avaj/weather/Tower.java
+fr/fortytwo/avaj/weather/WeatherProvider.java

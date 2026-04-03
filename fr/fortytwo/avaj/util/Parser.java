@@ -10,11 +10,6 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-// TODO create the different error types
-// for the different parsing errors 
-// (invalid format, missing fields, etc.) and throw them in the parseData method, 
-// then catch them in the main method and print specific error messages for each type of error
-
 public class Parser {
     private int simulations;
     private List<Flyable> aircrafts = new ArrayList<>();
@@ -44,7 +39,6 @@ public class Parser {
         if (!isNumeric(line)) {
             throw new IOException("First line must be a positive number: " + line);
         }
-        // System.out.println("Parsed simulations: " + line);
         this.simulations = Integer.parseInt(line);
     }
 
@@ -87,8 +81,6 @@ public class Parser {
         aircrafts.add(flyable);
     }
 
-    // TODO add more specific error messages for each type of error (invalid format,
-    // missing fields, etc.)
     public void parseFile(String fileName) throws IOException {
         try (BufferedReader reader = new BufferedReader(new FileReader(fileName))) {
             String currentLine = reader.readLine();

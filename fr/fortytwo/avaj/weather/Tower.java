@@ -7,10 +7,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Tower {
-    // -List <Flyable*> observers +void registerFlyable* p_flyable)
-    // +void registerFlyable* p_flyable)
-    // + void unregister(Flyable* p_flyable)
-    // #void conditionChanged()
     private List<Flyable> observers = new ArrayList<>();
 
     public void register(Flyable p_flyable) {
