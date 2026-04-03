@@ -25,6 +25,7 @@ public class Parser {
         return str.equals("BALLOON") || str.equals("HELICOPTER") || str.equals("JETPLANE");
     }
 
+    //TODO error if more than 100 or just force 100?
     private void isValidCoordinates(int longitude, int latitude, int height) throws IOException {
         if (longitude < 0 || latitude < 0) {
             throw new IOException("Longitude and latitude cannot be negative: " + longitude + ", " + latitude);
@@ -37,12 +38,11 @@ public class Parser {
         }
     }
 
-    // TODO must be positive, what does the code if its 0?
     private void parseFirstLine(String line) throws IOException {
         if (!isNumeric(line)) {
             throw new IOException("First line must be a positive number: " + line);
         }
-        System.out.println("Parsed simulations: " + line);
+        // System.out.println("Parsed simulations: " + line);
         this.simulations = Integer.parseInt(line);
     }
 
@@ -78,8 +78,6 @@ public class Parser {
         Coordinates coordinates = new Coordinates(longitude, latitude, height);
         AircraftFactory factory = AircraftFactory.getFactory();
         Flyable flyable = factory.newAircraft(type, name, coordinates);
-        System.out.println(
-                "Created flyable: " + type + " " + name + " at (" + longitude + ", " + latitude + ", " + height + ")");
         aircrafts.add(flyable);
     }
 
@@ -108,7 +106,6 @@ public class Parser {
     }
 
     public List<Flyable> getAircrafts() {
-        System.out.println("Returning list of aircrafts: " + this.aircrafts.size() + " aircraft(s)");
         return this.aircrafts;
     }
 }

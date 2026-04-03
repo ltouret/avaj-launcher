@@ -1,5 +1,3 @@
-// import java.io.IOException;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -26,7 +24,6 @@ public class Tower {
         }
     }
 
-    // TODO test this more if now it doesnt skip or break anything
     public void conditionsChanged() {
         for (int i = observers.size() - 1; i >= 0; i--) {
             observers.get(i).updateConditions();

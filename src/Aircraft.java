@@ -9,6 +9,7 @@ public class Aircraft extends Flyable {
     this.coordinates = p_coordinate;
   }
 
+  @Override
   public String identify() {
     return this.getClass().getSimpleName() + "#" + this.name + "(" + this.id + ")";
   }

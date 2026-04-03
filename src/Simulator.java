@@ -24,13 +24,12 @@ public class Simulator {
             // proper simulation loop later
             // ? logger to test
             for (int i = 0; i < parser.getSimulations(); i++) {
-                Logger.getLogger().log("Simulation step: " + (i + 1));
+                System.out.println("Simulation step: " + (i + 1));
                 weatherTower.changeWeather();
             }
             Logger.getLogger().writeToFile();
         } catch (Exception e) {
             System.out.println("Error: " + e.getMessage());
-            // e.printStackTrace();
         }
     }
 }

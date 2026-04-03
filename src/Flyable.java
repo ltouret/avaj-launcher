@@ -1,8 +1,10 @@
 public abstract class Flyable {
   protected WeatherTower weatherTower;
 
+  public abstract String identify();
+
   public abstract void updateConditions();
-  
+
   public void registerTower(WeatherTower p_tower) {
     if (p_tower == null) {
       return;
@@ -10,6 +12,4 @@ public abstract class Flyable {
     this.weatherTower = p_tower;
     this.weatherTower.register(this);
   }
-
-  public abstract String identify();
 }
