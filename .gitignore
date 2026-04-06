@@ -1,6 +1,7 @@
 # Custom
 .DS_Store
 simulation.txt
+sources.txt
 
 # Compiled class file
 *.class

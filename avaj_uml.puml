@@ -1,0 +1,131 @@
+@startuml avaj-launcher
+
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+
+package "fr.fortytwo.avaj" {
+    class Simulator {
+        + {static} main(String[] args): void
+    }
+}
+
+package "fr.fortytwo.avaj.aircraft" {
+    abstract class Flyable {
+        # weatherTower: WeatherTower
+        + {abstract} identify(): String
+        + {abstract} updateConditions(): void
+        + registerTower(WeatherTower p_tower): void
+    }
+
+    class Aircraft {
+        # id: Long
+        # name: String
+        # coordinates: Coordinates
+        # Aircraft(Long p_id, String p_name, Coordinates p_coordinate)
+        + identify(): String
+        + updateConditions(): void
+    }
+
+    class Helicopter {
+        + Helicopter(Long p_id, String p_name, Coordinates p_coordinate)
+        + updateConditions(): void
+    }
+
+    class JetPlane {
+        + JetPlane(Long p_id, String p_name, Coordinates p_coordinate)
+        + updateConditions(): void
+    }
+
+    class Balloon {
+        + Balloon(Long p_id, String p_name, Coordinates p_coordinate)
+        + updateConditions(): void
+    }
+
+    class Coordinates {
+        - longitude: int
+        - latitude: int
+        - height: int
+        + Coordinates(int p_longitude, int p_latitude, int p_height)
+        + getLongitude(): int
+        + getLatitude(): int
+        + getHeight(): int
+        + adjustHeight(int height): void
+        + adjustLongitude(int longitude): void
+        + adjustLatitude(int latitude): void
+    }
+
+    class AircraftFactory <<Singleton>> {
+        - {static} aircraftFactory: AircraftFactory
+        - {static} idCounter: long
+        - AircraftFactory()
+        + {static} getFactory(): AircraftFactory
+        + newAircraft(String p_type, String p_name, Coordinates p_coordinates): Flyable
+    }
+}
+
+package "fr.fortytwo.avaj.weather" {
+    class Tower {
+        - observers: List<Flyable>
+        + register(Flyable p_flyable): void
+        + unregister(Flyable p_flyable): void
+        # conditionsChanged(): void
+    }
+
+    class WeatherTower {
+        + getWeather(Coordinates p_coordinates): String
+        + changeWeather(): void
+    }
+
+    class WeatherProvider <<Singleton>> {
+        - weather: String[]
+        - {static} weatherProvider: WeatherProvider
+        - WeatherProvider()
+        + {static} getProvider(): WeatherProvider
+        + getCurrentWeather(Coordinates p_coordinates): String
+    }
+}
+
+package "fr.fortytwo.avaj.util" {
+    class Logger <<Singleton>> {
+        - {static} logger: Logger
+        - logBuilder: StringBuilder
+        - {static} filename: String
+        - Logger()
+        + {static} getLogger(): Logger
+        + log(String message): void
+        + writeToFile(): void
+    }
+
+    class Parser {
+        - simulations: int
+        - aircrafts: List<Flyable>
+        - isNumeric(String str): boolean
+        - isValidType(String str): boolean
+        - isValidCoordinates(int longitude, int latitude, int height): void
+        - parseFirstLine(String line): void
+        - parseData(String line): void
+        + parseFile(String fileName): void
+        + getSimulations(): int
+        + getAircrafts(): List<Flyable>
+    }
+}
+
+Aircraft --|> Flyable
+Helicopter --|> Aircraft
+JetPlane --|> Aircraft
+Balloon --|> Aircraft
+WeatherTower --|> Tower
+
+Aircraft *-- Coordinates : has
+
+Tower o-- "0..*" Flyable : observers
+
+Flyable --> WeatherTower : weatherTower
+WeatherTower --> WeatherProvider : uses
+AircraftFactory --> Flyable : creates
+
+Simulator --> Parser : uses
+Simulator --> WeatherTower : uses
+Simulator --> Logger : uses
+
+@enduml
